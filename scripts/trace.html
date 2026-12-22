@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>校园平面图取点</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #172f4a;
+      background: #edf3f9;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    header,
+    main,
+    aside {
+      display: flex;
+      gap: 14px;
+    }
+    header {
+      align-items: center;
+      flex-wrap: wrap;
+      background: white;
+      padding: 18px 3vw;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    main {
+      padding: 20px 3vw;
+      align-items: start;
+    }
+    section {
+      flex: 1;
+      min-width: 0;
+      overflow: auto;
+      background: #fff;
+      border: 1px solid #d7e4ef;
+      border-radius: 12px;
+      max-height: 84vh;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    aside {
+      flex-direction: column;
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      width: 310px;
+    }
+    select,
+    button,
+    textarea {
+      font: inherit;
+      padding: 9px;
+      color: inherit;
+      border-radius: 7px;
+      border: 1px solid #d5dee6;
+      background: white;
+    }
+    button {
+      cursor: pointer;
+    }
+    #copy {
+      background: #195fcb;
+      color: white;
+    }
+    textarea {
+      font: 14px/1.5 monospace;
+      resize: vertical;
+    }
+    small {
+      color: #476079;
+    }
+    #hint {
+      padding: 16px;
+    }
+    #size {
+      margin-left: auto;
+    }
+    #xy {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 800px) {
+      main {
+        flex-direction: column;
+      }
+      aside,
+      section {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <h1>校园平面图取点</h1>
+    <input type="file" id="image" accept="image/jpeg,image/png,image/webp" /><strong id="size"
+      >本地读取图片</strong
+    >
+  </header>
+  <main>
+    <section>
+      <div id="hint">打开一张北向上的平面图，然后在图上标记建筑或道路。图片仅保留在当前页面。</div>
+      <canvas width="0" height="0"></canvas>
+    </section>
+    <aside>
+      <select id="mode" aria-label="取点方式">
+        <option value="box">拖动框选建筑</option>
+        <option value="line">依次点击道路折点</option>
+        <option value="poly">依次点击校园边界</option>
+      </select>
+      <label>显示比例 <input type="range" min="100" max="350" step="25" value="100" id="zoom" /></label>
+      <small id="xy">坐标以原图左上角为起点</small>
+      <textarea id="result" rows="9" readonly aria-label="取点结果"></textarea>
+      <button id="copy">复制坐标</button><button id="undo">撤销最后一点</button
+      ><button id="reset">清空标注</button>
+      <small>框选得到中心和尺寸。多段道路逐条复制，粘贴到 roads 数组中。切换模式会清空当前标记。</small>
+    </aside>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id)
+    const canvas = document.querySelector('canvas'),
+      c = canvas.getContext('2d')
+    let img = null,
+      points = [],
+      drag = null
+    function draw() {
+      if (!img) return
+      c.drawImage(img, 0, 0)
+      const w = Math.max(2, canvas.width / 450)
+      c.lineWidth = w
+      c.strokeStyle = '#0659ee'
+      c.fillStyle = '#066bff30'
+      let out = points
+      if ($('mode').value === 'box') {
+        if (points.length === 2) {
+          const [[x, y], [a, b]] = points
+          c.fillRect(x, y, a - x, b - y)
+          c.strokeRect(x, y, a - x, b - y)
+          out = { x: (x + a) / 2, y: (y + b) / 2, w: Math.abs(x - a), d: Math.abs(y - b) }
+        }
+      } else if (points.length) {
+        c.beginPath()
+        points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)))
+        if ($('mode').value === 'poly') {
+          c.closePath()
+          c.fill()
+        }
+        c.stroke()
+        for (const [x, y] of points) {
+          c.fillStyle = '#ff7135'
+          c.beginPath()
+          c.arc(x, y, w * 2, 0, 6.29)
+          c.fill()
+        }
+      }
+      $('result').value = JSON.stringify(out, null, 2)
+    }
+    function clear() {
+      points = []
+      drag = null
+      draw()
+    }
+    $('mode').onchange = $('reset').onclick = clear
+    $('undo').onclick = () => {
+      if ($('mode').value === 'box') clear()
+      else {
+        points.pop()
+        draw()
+      }
+    }
+    $('copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($('result').value)
+        $('xy').textContent = '坐标已复制'
+      } catch {
+        $('result').select()
+        $('xy').textContent = '已选中，请复制'
+      }
+    }
+    $('zoom').oninput = () => (canvas.style.width = $('zoom').value + '%')
+    $('image').onchange = async (e) => {
+      const file = e.target.files[0]
+      if (!file) return
+      const image = new Image(),
+        src = URL.createObjectURL(file)
+      image.src = src
+      try {
+        await image.decode()
+        img = image
+        canvas.width = img.naturalWidth
+        canvas.height = img.naturalHeight
+        $('hint').hidden = true
+        $('size').textContent = canvas.width + ' × ' + canvas.height
+        clear()
+      } catch {
+        $('size').textContent = '无法识别图片'
+      } finally {
+        URL.revokeObjectURL(src)
+      }
+    }
+    const point = (e) => {
+      const r = canvas.getBoundingClientRect()
+      return [
+        [e.clientX - r.left, canvas.width, r.width],
+        [e.clientY - r.top, canvas.height, r.height],
+      ].map(([a, b, d]) => Math.round(Math.max(0, Math.min(b, (a * b) / d))))
+    }
+    canvas.onpointerdown = (e) => {
+      if (!img) return
+      if ($('mode').value === 'box') {
+        drag = point(e)
+        points = [drag, drag]
+        canvas.setPointerCapture(e.pointerId)
+      } else points.push(point(e))
+      draw()
+    }
+    canvas.onpointermove = (e) => {
+      const p = point(e)
+      $('xy').textContent = 'x = ' + p[0] + '    y = ' + p[1]
+      if (drag) {
+        points = [drag, p]
+        draw()
+      }
+    }
+    canvas.onpointerup = (e) => {
+      if (drag) {
+        points = [drag, point(e)]
+        drag = null
+        draw()
+      }
+    }
+    canvas.onpointercancel = () => {
+      drag = null
+    }
+  </script>
+</html>

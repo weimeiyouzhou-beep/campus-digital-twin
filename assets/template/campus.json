@@ -1,0 +1,388 @@
+{
+  "id": "qinghe-demo",
+  "name": "青禾示例校园",
+  "summary": "这是一个虚构校园，用于演示由平面图生成可交互的三维校园。",
+  "accuracy": "布局、层数、照片位置图与监测均为示意。",
+  "width": 1000,
+  "height": 920,
+  "sources": [],
+  "boundary": [
+    [20, 24],
+    [959, 24],
+    [989, 61],
+    [989, 858],
+    [944, 898],
+    [50, 898],
+    [12, 858],
+    [12, 48]
+  ],
+  "roads": [
+    [
+      [500, 898],
+      [500, 815],
+      [500, 689]
+    ],
+    [
+      [27, 288],
+      [989, 288]
+    ],
+    [
+      [307, 74],
+      [307, 805],
+      [353, 832],
+      [687, 832],
+      [707, 804],
+      [707, 70],
+      [307, 74]
+    ],
+    [
+      [306, 690],
+      [708, 690]
+    ],
+    [
+      [307, 433],
+      [705, 433]
+    ],
+    [
+      [707, 476],
+      [936, 476]
+    ],
+    [
+      [500, 68],
+      [500, 27]
+    ],
+    [
+      [27, 288],
+      [27, 815],
+      [307, 815]
+    ],
+    [
+      [295, 45],
+      [61, 45],
+      [47, 60],
+      [47, 288]
+    ],
+    [
+      [707, 288],
+      [962, 288],
+      [962, 844],
+      [707, 844]
+    ]
+  ],
+  "places": [
+    {
+      "id": "library",
+      "name": "图书馆",
+      "type": "study",
+      "x": 500,
+      "y": 212,
+      "w": 262,
+      "d": 113,
+      "floors": 10,
+      "zone": "中心区",
+      "icon": "book",
+      "priority": 100,
+      "description": "中央馆舍与两侧阅览室围合出面向中轴线的入口。",
+      "parts": [
+        {
+          "x": 500,
+          "y": 182,
+          "w": 132,
+          "d": 69,
+          "floors": 10
+        },
+        {
+          "x": 500,
+          "y": 228,
+          "w": 126,
+          "d": 26,
+          "floors": 3
+        },
+        {
+          "x": 402,
+          "y": 224,
+          "w": 70,
+          "d": 45,
+          "floors": 4,
+          "angle": -26
+        },
+        {
+          "x": 598,
+          "y": 224,
+          "w": 70,
+          "d": 45,
+          "floors": 4,
+          "angle": 26
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "综合楼",
+      "type": "office",
+      "x": 171,
+      "y": 194,
+      "w": 174,
+      "d": 64,
+      "floors": 6,
+      "zone": "西区",
+      "icon": "landmark",
+      "priority": 72,
+      "description": "前临校园环路，西侧为访客入口。"
+    },
+    {
+      "id": "science",
+      "name": "理学楼",
+      "type": "study",
+      "x": 171,
+      "y": 86,
+      "w": 178,
+      "d": 47,
+      "floors": 5,
+      "zone": "西区",
+      "icon": "school",
+      "priority": 65,
+      "description": "实验区北楼，南侧由连廊通向综合楼。"
+    },
+    {
+      "id": "lake",
+      "name": "映霞湖",
+      "type": "park",
+      "x": 500,
+      "y": 558,
+      "w": 294,
+      "d": 190,
+      "kind": "lake",
+      "zone": "中心区",
+      "icon": "waves",
+      "priority": 98,
+      "description": "中心湖岸有一圈沿水步道，北侧与图书馆隔广场相望。"
+    },
+    {
+      "id": "south",
+      "name": "南门",
+      "type": "gate",
+      "x": 500,
+      "y": 894,
+      "w": 106,
+      "d": 18,
+      "kind": "gate",
+      "zone": "南区",
+      "icon": "gate",
+      "priority": 91,
+      "description": "从南门向北可依次抵达校园湖和图书馆。"
+    },
+    {
+      "id": "field",
+      "name": "田径场",
+      "type": "sport",
+      "x": 165,
+      "y": 523,
+      "w": 195,
+      "d": 330,
+      "kind": "stadium",
+      "zone": "西区",
+      "icon": "ball",
+      "priority": 96,
+      "description": "西区的田径跑道与中心草坪，可通过环路步行抵达。"
+    },
+    {
+      "id": "garden",
+      "name": "松林花园",
+      "type": "park",
+      "x": 180,
+      "y": 788,
+      "w": 182,
+      "d": 125,
+      "kind": "garden",
+      "zone": "西区",
+      "icon": "trees",
+      "priority": 56,
+      "description": "运动场南侧的林荫小径。"
+    },
+    {
+      "id": "east-hall",
+      "name": "工学楼",
+      "type": "study",
+      "x": 844,
+      "y": 148,
+      "w": 195,
+      "d": 121,
+      "floors": 7,
+      "zone": "东区",
+      "icon": "school",
+      "priority": 90,
+      "description": "两栋主楼由西侧连廊相连，设教学与实验空间。",
+      "parts": [
+        {
+          "x": 844,
+          "y": 100,
+          "w": 195,
+          "d": 37,
+          "floors": 7
+        },
+        {
+          "x": 844,
+          "y": 196,
+          "w": 195,
+          "d": 37,
+          "floors": 7
+        },
+        {
+          "x": 774,
+          "y": 148,
+          "w": 60,
+          "d": 17,
+          "angle": 90,
+          "floors": 4
+        }
+      ]
+    },
+    {
+      "id": "plaza",
+      "name": "书香广场",
+      "type": "park",
+      "x": 500,
+      "y": 364,
+      "w": 230,
+      "d": 98,
+      "kind": "plaza",
+      "zone": "中心区",
+      "icon": "point",
+      "priority": 70,
+      "description": "图书馆前的校园集会空间。"
+    },
+    {
+      "id": "art",
+      "name": "艺术中心",
+      "type": "study",
+      "x": 597,
+      "y": 763,
+      "w": 137,
+      "d": 53,
+      "floors": 5,
+      "zone": "南区",
+      "icon": "school",
+      "priority": 80,
+      "description": "湖畔的艺术展览与交流场地。",
+      "angle": 7
+    },
+    {
+      "id": "gallery",
+      "name": "展览馆",
+      "type": "study",
+      "x": 402,
+      "y": 763,
+      "w": 134,
+      "d": 57,
+      "floors": 3,
+      "zone": "南区",
+      "icon": "landmark",
+      "priority": 53,
+      "description": "校园南侧的小型展馆。",
+      "angle": -7
+    },
+    {
+      "id": "east",
+      "name": "东门",
+      "type": "gate",
+      "x": 986,
+      "y": 288,
+      "w": 80,
+      "d": 16,
+      "kind": "gate",
+      "zone": "东区",
+      "icon": "gate",
+      "priority": 55,
+      "description": "连接教学区和生活区的东侧入口。",
+      "angle": 90
+    },
+    {
+      "id": "dining",
+      "name": "青禾食堂",
+      "type": "life",
+      "x": 831,
+      "y": 410,
+      "w": 155,
+      "d": 80,
+      "floors": 3,
+      "zone": "东区",
+      "icon": "food",
+      "priority": 83,
+      "description": "位于学生公寓以北，主入口朝向中心环路。"
+    },
+    {
+      "id": "dorm1",
+      "name": "青禾公寓一栋",
+      "type": "life",
+      "x": 843,
+      "y": 524,
+      "w": 180,
+      "d": 42,
+      "floors": 6,
+      "zone": "东区",
+      "icon": "bed",
+      "priority": 40,
+      "description": "生活区由北到南顺序排列的第1栋宿舍。"
+    },
+    {
+      "id": "dorm2",
+      "name": "青禾公寓二栋",
+      "type": "life",
+      "x": 843,
+      "y": 614,
+      "w": 180,
+      "d": 42,
+      "floors": 6,
+      "zone": "东区",
+      "icon": "bed",
+      "priority": 82,
+      "description": "生活区由北到南顺序排列的第2栋宿舍。"
+    },
+    {
+      "id": "dorm3",
+      "name": "青禾公寓三栋",
+      "type": "life",
+      "x": 843,
+      "y": 704,
+      "w": 180,
+      "d": 42,
+      "floors": 6,
+      "zone": "东区",
+      "icon": "bed",
+      "priority": 40,
+      "description": "生活区由北到南顺序排列的第3栋宿舍。"
+    },
+    {
+      "id": "dorm4",
+      "name": "青禾公寓四栋",
+      "type": "life",
+      "x": 843,
+      "y": 794,
+      "w": 180,
+      "d": 42,
+      "floors": 6,
+      "zone": "东区",
+      "icon": "bed",
+      "priority": 40,
+      "description": "生活区由北到南顺序排列的第4栋宿舍。"
+    }
+  ],
+  "tours": [
+    {
+      "name": "初见青禾",
+      "desc": "从南门到湖岸和图书馆",
+      "ids": ["south", "lake", "plaza", "library"]
+    },
+    {
+      "name": "学习与科研",
+      "desc": "沿教学区走访院系与展馆",
+      "ids": ["science", "hall", "east-hall", "art", "gallery"]
+    },
+    {
+      "name": "校园生活",
+      "desc": "从公寓区走向西区田径场",
+      "ids": ["dorm2", "dining", "field", "garden"]
+    }
+  ]
+}

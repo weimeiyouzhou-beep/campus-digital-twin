@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-output/
+.env*
+.openai/
+.DS_Store
+*.log
+*.zip
+*.tar
+*.pem
+*.key
+Thumbs.db

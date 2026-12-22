@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef5fb">
+<title>__TITLE__ · 校园数字孪生</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <button id="brand" title="学校概况与建模说明" aria-label="__TITLE__，学校概况与建模说明">
+  <span class="seal"><img alt="" id="logo"></span>
+  <span><strong>__TITLE__</strong><small>校园数字孪生 <b></b> DIGITAL CAMPUS</small></span>
+ </button>
+ <nav aria-label="主导航">
+  <button data-tab="overview" class="current"><i data-icon="campus"></i>校园总览</button>
+  <button data-tab="tours"><i data-icon="route"></i>路线漫游</button>
+  <button data-tab="monitor"><i data-icon="activity"></i>运行监测</button>
+ </nav>
+ <div id="utilities">
+  <div id="clock" title="北京时间"><time></time><small></small></div>
+  <div class="toggle"><button id="day" aria-label="日景" title="日景" class="active"><i data-icon="sun"></i></button><button id="night" aria-label="夜景" title="夜景"><i data-icon="moon"></i></button></div>
+  <button id="fullscreen" class="icon" aria-label="切换全屏" title="切换全屏"><i data-icon="expand"></i></button>
+ </div>
+</header>
+<main>
+ <canvas id="scene" aria-label="校园三维模型，拖动旋转，右键拖动平移，滚轮缩放" tabindex="0"></canvas>
+ <div id="labels"></div>
+ <div id="loader"><b></b>正在加载校园模型</div>
+ <aside id="panel" class="surface" aria-label="校园探索"></aside>
+ <button id="reopen" class="surface" title="打开面板"><i data-icon="panelOpen"></i><span>校园探索</span></button>
+ <div id="right">
+  <button class="surface" id="compass" aria-label="指向正北" title="指向正北">
+   <span id="dial"><span>N</span><svg width="24" height="39" viewBox="0 0 24 39"><path fill="#F25253" d="M12 0 21 23 12 19 3 23Z"/><path fill="#CD3149" d="M12 0 12 19 21 23Z"/><path fill="#59718E" d="M3 23 12 19 21 23 12 39Z"/><path fill="#93A9BE" d="M12 19 21 23 12 39Z"/></svg></span>
+  </button>
+  <div id="controls">
+   <div class="surface stack">
+    <button aria-label="放大" title="放大" class="icon" id="plus"><i data-icon="plus"></i></button>
+    <button aria-label="缩小" title="缩小" class="icon" id="minus"><i data-icon="minus"></i></button>
+   </div>
+   <button id="home" title="重置视角" aria-label="重置视角" class="icon surface"><i data-icon="focus"></i></button>
+  </div>
+ </div>
+ <button id="mini" class="surface" title="查看校园平面图">
+  <span><img alt="校园平面图预览" id="preview"></span>
+  <strong>校园平面图 <i data-icon="external"></i></strong>
+ </button>
+ <div id="dock" class="surface" role="toolbar" aria-label="视角和图层">
+  <button id="three" class="active"><i data-icon="cube"></i><span>三维视图</span></button>
+  <button id="top"><i data-icon="map"></i><span>俯视图</span></button>
+  <span class="sep"></span>
+  <button id="layers"><i data-icon="layers"></i><span>图层</span></button>
+  <button id="rotate"><i data-icon="rotate"></i><span>自动旋转</span></button>
+  <div id="layers-box" class="surface" hidden></div>
+ </div>
+ <div id="about">
+  <button id="help" title="操作帮助"><i data-icon="help"></i>操作帮助</button>
+  <span></span>
+  <button id="sources" title="学校概况与建模说明"><i data-icon="about"></i>建模说明</button>
+ </div>
+ <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="modal"></dialog>
+<script>window.CAMPUS_CONFIG = { endpoint: "" }</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
